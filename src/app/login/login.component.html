@@ -1,0 +1,74 @@
+<div class="pm-page">
+  <div class="pm-shell">
+    <header class="pm-header">
+      <a class="pm-brand" routerLink="/" aria-label="Project Marketing kezdőlap">
+        <img class="pm-mark" src="/project-marketing-icon.svg" alt="" aria-hidden="true">
+        Project Marketing
+      </a>
+    </header>
+
+    <main class="login-card" aria-labelledby="login-heading">
+      <p class="pm-kicker">Fiók</p>
+      <h1 id="login-heading">Bejelentkezés</h1>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit(emailInput, passwordInput)">
+        <div class="login-field">
+          <label for="login-email">E-mail-cím</label>
+          <input
+            #emailInput
+            id="login-email"
+            name="email"
+            type="email"
+            placeholder="pelda@example.com"
+            formControlName="email"
+            required
+            [attr.aria-invalid]="emailInvalid ? 'true' : null"
+            [attr.aria-describedby]="emailInvalid ? 'login-email-error' : null"
+          />
+          @if (emailInvalid) {
+            <p class="field-error" id="login-email-error">
+              {{ email.hasError('required') ? 'Add meg az e-mail-címed.' : 'Adj meg érvényes e-mail-címet.' }}
+            </p>
+          }
+        </div>
+
+        <div class="login-field">
+          <label for="login-password">Jelszó</label>
+          <div class="password-field">
+            <input
+              #passwordInput
+              id="login-password"
+              name="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              required
+              [attr.aria-invalid]="passwordInvalid ? 'true' : null"
+              [attr.aria-describedby]="passwordInvalid ? 'login-password-error' : null"
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              aria-controls="login-password"
+              [attr.aria-label]="passwordVisible ? 'Jelszó elrejtése' : 'Jelszó mutatása'"
+              (click)="passwordVisible = !passwordVisible"
+            >
+              {{ passwordVisible ? 'Elrejtés' : 'Mutatás' }}
+            </button>
+          </div>
+          @if (passwordInvalid) {
+            <p class="field-error" id="login-password-error">Add meg a jelszavadat.</p>
+          }
+        </div>
+
+        <button class="login-submit" type="submit">Bejelentkezés</button>
+        <div role="status">
+          @if (formChecked && loginForm.valid) {
+            <p class="login-feedback">Az űrlap ellenőrzése sikerült.</p>
+          }
+        </div>
+      </form>
+
+      <p class="register-link">Új vagy itt? <a class="pm-link" routerLink="/register">Fiók létrehozása</a></p>
+    </main>
+  </div>
+</div>

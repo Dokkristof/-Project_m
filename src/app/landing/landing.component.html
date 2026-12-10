@@ -1,0 +1,346 @@
+<div class="pm-page text-white">
+  <!-- Navigáció -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3 sticky-top pm-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" routerLink="/">
+        <span class="pm-logo-badge">PM</span>
+        <span>Project Marketing</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#pmNavbar"
+        aria-controls="pmNavbar"
+        aria-expanded="false"
+        aria-label="Menü"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="pmNavbar">
+        <ul class="navbar-nav mx-auto gap-lg-4 my-2 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#alkotok">Alkotók</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hogyan-mukodik">Hogyan működik</a></li>
+          <li class="nav-item"><a class="nav-link" href="#miert-mi">Miért mi?</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kategoriak">Kategóriák</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kapcsolat">Kapcsolat</a></li>
+        </ul>
+
+        <div class="d-flex gap-2">
+          <a routerLink="/login" class="btn btn-outline-light btn-sm px-3">Belépés</a>
+          <a routerLink="/register" class="btn pm-btn-gradient btn-sm px-3">Regisztráció</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero szekció -->
+  <header class="py-5">
+    <div class="container py-lg-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill pm-pill-cyan mb-3">
+            Tartalomgyártó és influencer piactér egy helyen
+          </span>
+
+          <h1 class="display-4 fw-bold lh-sm mb-3">
+            UGC tartalomgyártók, influenszerek és kreatívok
+            <span class="pm-text-gradient">egy felületen.</span>
+          </h1>
+
+          <!-- Alkotótípus chipek -->
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            @for (type of creatorTypes; track type) {
+              <span class="badge pm-chip">{{ type }}</span>
+            }
+          </div>
+
+          <p class="lead text-white-50 mb-4">
+            A márkák itt találják meg a hozzájuk illő alkotót, az alkotók pedig a következő munkát.
+            Kampányfeladástól a kész videóig – átláthatóan, egy helyen.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a routerLink="/register" class="btn pm-btn-gradient btn-lg px-4">Regisztrálok alkotóként</a>
+            <a routerLink="/register" class="btn btn-outline-light btn-lg px-4">Regisztrálok márkaként</a>
+          </div>
+        </div>
+
+        <!-- Jobb oldali kiemelt alkotói kártya stack -->
+        <div class="col-lg-5">
+          <div class="pm-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge pm-pill-purple">Kiemelt alkotók</span>
+              <span class="small text-white-50">Ellenőrzött profilok</span>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              @for (creator of featuredCreators.slice(0, 3); track creator.name) {
+                <div class="pm-subcard p-3 d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="pm-avatar">{{ creator.initials }}</div>
+                    <div>
+                      <div class="fw-semibold">{{ creator.name }}</div>
+                      <div class="small text-white-50">{{ creator.category }} · {{ creator.city }}</div>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <div class="fw-bold text-info">{{ creator.followers }}</div>
+                    <div class="small text-white-50">követő</div>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="mt-3 pt-3 border-top border-white border-opacity-10 d-flex justify-content-between align-items-center">
+              <span class="small text-white-50">Több száz aktív magyar alkotó vár</span>
+              <a href="#alkotok" class="small text-info text-decoration-none fw-semibold">Megnézem →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Statisztika sáv -->
+  <section class="py-4">
+    <div class="container">
+      <div class="pm-card p-4">
+        <div class="row g-4 text-center">
+          @for (stat of stats; track stat.label) {
+            <div class="col-6 col-md-3">
+              <div class="fs-2 fw-bold pm-text-gradient">{{ stat.value }}</div>
+              <div class="small text-white-50">{{ stat.label }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kiemelt tartalomgyártók -->
+  <section id="alkotok" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+        <div>
+          <span class="text-uppercase small text-info fw-semibold">Piactér előnézet</span>
+          <h2 class="fw-bold mb-0">Kiemelt tartalomgyártók</h2>
+        </div>
+        <a routerLink="/register" class="btn btn-outline-info btn-sm">Összes alkotó megtekintése →</a>
+      </div>
+
+      <div class="row g-4">
+        @for (creator of featuredCreators; track creator.name) {
+          <div class="col-sm-6 col-lg-3">
+            <div class="pm-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="pm-avatar pm-avatar-lg">{{ creator.initials }}</div>
+                  <span class="badge pm-pill-purple">Kiemelt</span>
+                </div>
+                <h5 class="fw-bold mb-1">{{ creator.name }}</h5>
+                <div class="small text-info mb-2">{{ creator.role }}</div>
+                <p class="small text-white-50 mb-3">{{ creator.category }} · {{ creator.city }}</p>
+              </div>
+
+              <div class="pt-3 border-top border-white border-opacity-10 d-flex justify-content-between align-items-center">
+                <span class="small text-white-50">Elérés: <strong class="text-white">{{ creator.followers }}</strong></span>
+                <a routerLink="/register" class="small text-info text-decoration-none">Adatlap →</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Hogyan működik (Márkáknak / Alkotóknak váltóval) -->
+  <section id="hogyan-mukodik" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-uppercase small text-info fw-semibold">Hogyan működik</span>
+        <h2 class="fw-bold">Kampánytól a kész tartalomig, öt lépésben</h2>
+        <p class="text-white-50 mb-4">Válaszd ki, melyik oldalról néznéd a folyamatot:</p>
+
+        <div class="btn-group p-1 pm-card" role="group">
+          <button
+            type="button"
+            class="btn px-4 rounded-3"
+            [class.pm-btn-gradient]="activeTab() === 'brand'"
+            [class.text-white-50]="activeTab() !== 'brand'"
+            (click)="setTab('brand')"
+          >
+            Márkáknak
+          </button>
+          <button
+            type="button"
+            class="btn px-4 rounded-3"
+            [class.pm-btn-gradient]="activeTab() === 'creator'"
+            [class.text-white-50]="activeTab() !== 'creator'"
+            (click)="setTab('creator')"
+          >
+            Alkotóknak
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        @for (step of (activeTab() === 'brand' ? brandSteps : creatorSteps); track step.num) {
+          <div class="col-md-6 col-lg">
+            <div class="pm-card p-4 h-100">
+              <div class="pm-text-gradient fs-4 fw-bold mb-2">{{ step.num }}/05</div>
+              <h6 class="fw-bold mb-2">{{ step.title }}</h6>
+              <p class="small text-white-50 mb-0">{{ step.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Miért válaszd a Project Marketinget? -->
+  <section id="miert-mi" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-uppercase small text-info fw-semibold">Alkotói piactér</span>
+        <h2 class="fw-bold">Miért válaszd a Project Marketinget?</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="pm-card p-4 h-100">
+            <h5 class="fw-bold mb-2">Minden alkotótípus egy helyen</h5>
+            <p class="small text-white-50 mb-0">
+              UGC gyártók, influenszerek, fotósok és videóvágók: egyetlen hirdetéssel mindegyiket eléred.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="pm-card p-4 h-100">
+            <h5 class="fw-bold mb-2">Kampány percek alatt</h5>
+            <p class="small text-white-50 mb-0">
+              Add fel a hirdetést, a jelentkezők pedig egy helyre érkeznek – nem 50 külön e-mailbe.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="pm-card p-4 h-100">
+            <h5 class="fw-bold mb-2">Meghívások és pályázatok</h5>
+            <p class="small text-white-50 mb-0">
+              Alkotóként jelentkezhetsz nyitott projektekre, vagy közvetlen meghívást kaphatsz márkáktól.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="pm-card p-4 h-100">
+            <h5 class="fw-bold mb-2">Átlátható projektkövetés</h5>
+            <p class="small text-white-50 mb-0">
+              Aktív projektek, üzenetek, határidők és státuszok egyetlen közös irányítópulton.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kategóriák -->
+  <section id="kategoriak" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Keresd meg a megfelelő alkotót kategóriák szerint</h2>
+        <p class="text-white-50">UGC tartalomgyártók, influenszerek és kreatív szakemberek minden témában.</p>
+      </div>
+
+      <div class="row g-3">
+        @for (cat of categories; track cat) {
+          <div class="col-6 col-md-3">
+            <a routerLink="/register" class="pm-card pm-cat-card p-3 d-flex justify-content-between align-items-center text-decoration-none text-white">
+              <span class="fw-medium">{{ cat }}</span>
+              <span class="text-info">→</span>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Kétoldalú CTA szekció (Creatorz minta) -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="pm-card p-4 p-lg-5 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <span class="badge pm-pill-cyan mb-3">Cég / Hirdető</span>
+              <h3 class="fw-bold mb-3">Márka, cég vagy vállalkozás vagy?</h3>
+              <ul class="text-white-50 mb-4">
+                <li>Ingyenes regisztráció és alkotói böngészés</li>
+                <li>Jelentkezők egy helyen – nem szétszórva üzenetekben</li>
+                <li>Szűrés típus, kategória, város és elérés szerint</li>
+              </ul>
+            </div>
+            <div>
+              <a routerLink="/register" class="btn pm-btn-gradient px-4">Márkaként kezdem</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="pm-card p-4 p-lg-5 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <span class="badge pm-pill-purple mb-3">Kreatív / Influenszer</span>
+              <h3 class="fw-bold mb-3">Alkotó vagy? (UGC, influencer, fotós…)</h3>
+              <ul class="text-white-50 mb-4">
+                <li>Ingyenes saját adatlap és referenciaportfólió</li>
+                <li>Pályázz márkák kampányaira pár kattintással</li>
+                <li>Kapj közvetlen meghívást új projektekre</li>
+              </ul>
+            </div>
+            <div>
+              <a routerLink="/register" class="btn btn-outline-light px-4">Alkotóként csatlakozom</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kapcsolat & Lábléc -->
+  <footer id="kapcsolat" class="py-5 border-top border-white border-opacity-10">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 fw-bold mb-2">
+            <span class="pm-logo-badge">PM</span>
+            <span>Project Marketing</span>
+          </div>
+          <p class="small text-white-50 mb-0">
+            Magyar alkotói piactér — UGC tartalomgyártók, influenszerek és kreatív szakemberek egy helyen.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold mb-2">Platform</h6>
+          <ul class="list-unstyled small text-white-50 d-flex flex-column gap-1">
+            <li><a href="#alkotok" class="text-white-50 text-decoration-none">Tartalomgyártók</a></li>
+            <li><a href="#hogyan-mukodik" class="text-white-50 text-decoration-none">Hogyan működik</a></li>
+            <li><a href="#kategoriak" class="text-white-50 text-decoration-none">Kategóriák</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h6 class="fw-bold mb-2">Kapcsolat</h6>
+          <p class="small text-white-50 mb-1">Kérdésed van? Írj nekünk bizalommal:</p>
+          <div class="small text-info">info&#64;projectmarketing.hu</div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-top border-white border-opacity-10 d-flex flex-column flex-sm-row justify-content-between text-white-50 small">
+        <span>© 2026 Project Marketing · Minden jog fenntartva.</span>
+        <span>Adatkezelési tájékoztató · ÁSZF</span>
+      </div>
+    </div>
+  </footer>
+</div>

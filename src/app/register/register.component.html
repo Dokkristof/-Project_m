@@ -1,0 +1,163 @@
+<div class="pm-page">
+  <div class="pm-shell">
+    <header class="pm-header">
+      <a class="pm-brand" routerLink="/" aria-label="Project Marketing kezdőlap">
+        <img class="pm-mark" src="/project-marketing-icon.svg" alt="" aria-hidden="true">
+        Project Marketing
+      </a>
+    </header>
+
+    <main class="register-card" aria-labelledby="register-title">
+      <h1 id="register-title">Fiók létrehozása</h1>
+      <p class="register-intro">Csatlakozz a tartalomgyártók és márkák közösségéhez!</p>
+
+      <form
+        [formGroup]="registerForm"
+        (ngSubmit)="onSubmit(roleOptions, emailInput, passwordInput, passwordConfirmInput, privacyInput)"
+      >
+        <div class="register-field">
+          <p class="register-role-label">Milyen szerepkörben regisztrálsz?</p>
+          <div
+            #roleOptions
+            class="register-role-options"
+            role="group"
+            aria-label="Válassz szerepkört"
+            tabindex="-1"
+            [attr.aria-invalid]="roleInvalid ? 'true' : null"
+            [attr.aria-describedby]="roleInvalid ? 'register-role-error' : null"
+          >
+            @for (role of roles; track role.value) {
+              <button
+                class="register-role-option"
+                [class.is-selected]="registerForm.controls.role.value === role.value"
+                [attr.aria-pressed]="registerForm.controls.role.value === role.value"
+                type="button"
+                (click)="registerForm.controls.role.setValue(role.value)"
+              >
+                {{ role.label }}
+              </button>
+            }
+          </div>
+          @if (roleInvalid) {
+            <p class="register-error" id="register-role-error">A szerepkör kiválasztása kötelező.</p>
+          }
+        </div>
+
+        <button class="register-google-button" type="button" data-social>
+          <img class="register-google-logo" src="google.svg" alt="">
+          Regisztráció Google fiókkal
+        </button>
+        <div class="register-divider"><span>vagy</span></div>
+
+        <div class="register-field">
+          <label for="register-email">E-mail-cím</label>
+          <input
+            #emailInput
+            id="register-email"
+            name="email"
+            type="email"
+            placeholder="pelda@example.com"
+            formControlName="email"
+            required
+            [attr.aria-invalid]="emailInvalid ? 'true' : null"
+            [attr.aria-describedby]="emailInvalid ? 'register-email-error' : null"
+          />
+          @if (emailInvalid) {
+            <p class="register-error" id="register-email-error">
+              {{ email.hasError('required') ? 'Az e-mail-cím megadása kötelező.' : 'Adj meg egy érvényes e-mail-címet.' }}
+            </p>
+          }
+        </div>
+
+        <div class="register-field">
+          <label for="register-password">Jelszó</label>
+          <div class="register-password-field">
+            <input
+              #passwordInput
+              id="register-password"
+              name="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              required
+              [attr.aria-invalid]="passwordInvalid ? 'true' : null"
+              [attr.aria-describedby]="passwordInvalid ? 'register-password-error' : null"
+            />
+            <button
+              class="register-password-toggle"
+              type="button"
+              aria-controls="register-password"
+              [attr.aria-label]="passwordVisible ? 'Jelszó elrejtése' : 'Jelszó mutatása'"
+              (click)="passwordVisible = !passwordVisible"
+            >
+              {{ passwordVisible ? 'Elrejtés' : 'Mutatás' }}
+            </button>
+          </div>
+          @if (passwordInvalid) {
+            <p class="register-error" id="register-password-error">
+              {{ password.hasError('required') ? 'A jelszó megadása kötelező.' : 'A jelszónak legalább 8 karakter hosszúnak kell lennie.' }}
+            </p>
+          }
+        </div>
+
+        <div class="register-field">
+          <label for="register-password-confirm">Jelszó megerősítése</label>
+          <div class="register-password-field">
+            <input
+              #passwordConfirmInput
+              id="register-password-confirm"
+              name="password-confirm"
+              [type]="passwordConfirmVisible ? 'text' : 'password'"
+              formControlName="password_confirm"
+              required
+              [attr.aria-invalid]="passwordConfirmInvalid ? 'true' : null"
+              [attr.aria-describedby]="passwordConfirmInvalid ? 'register-password-confirm-error' : null"
+            />
+            <button
+              class="register-password-toggle"
+              type="button"
+              aria-controls="register-password-confirm"
+              [attr.aria-label]="passwordConfirmVisible ? 'Jelszó elrejtése' : 'Jelszó mutatása'"
+              (click)="passwordConfirmVisible = !passwordConfirmVisible"
+            >
+              {{ passwordConfirmVisible ? 'Elrejtés' : 'Mutatás' }}
+            </button>
+          </div>
+          @if (passwordConfirmInvalid) {
+            <p class="register-error" id="register-password-confirm-error">
+              {{ passwordConfirm.hasError('required') ? 'A jelszó megerősítése kötelező.' : 'A két jelszó nem egyezik.' }}
+            </p>
+          }
+        </div>
+
+        <div class="register-field register-consent">
+          <label for="register-privacy-accepted">
+            <input
+              #privacyInput
+              class="form-check-input"
+              id="register-privacy-accepted"
+              type="checkbox"
+              formControlName="privacyAccepted"
+              required
+              [attr.aria-invalid]="privacyInvalid ? 'true' : null"
+              [attr.aria-describedby]="privacyInvalid ? 'register-privacy-error' : null"
+            >
+            <span>Elolvastam és elfogadom az</span>
+          </label>
+          <a routerLink="/aszf">adatkezelési tájékoztatót.</a>
+          @if (privacyInvalid) {
+            <p class="register-error" id="register-privacy-error">
+              Az adatkezelési tájékoztató elfogadása kötelező a regisztrációhoz.
+            </p>
+          }
+        </div>
+
+        <button class="register-submit" type="submit">Regisztráció</button>
+      </form>
+
+      <p class="register-login-prompt">
+        Van már fiókod?
+        <a class="pm-link" routerLink="/login">Jelentkezz be</a>
+      </p>
+    </main>
+  </div>
+</div>
